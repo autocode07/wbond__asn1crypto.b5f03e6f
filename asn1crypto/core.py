@@ -2400,29 +2400,6 @@ class OctetBitString(Constructable, Castable, Primitive):
         if self._trailer != b'':
             self._trailer = b''
 
-    def __bytes__(self):
-        """
-        :return:
-            A byte string
-        """
-
-        if self.contents is None:
-            return b''
-        if self._bytes is None:
-            if not self._indefinite:
-                self._bytes, self._unused_bits = self._as_chunk()[0]
-            else:
-                chunks = self._merge_chunks()
-                self._unused_bits = ()
-                for chunk in chunks:
-                    if self._unused_bits:
-                        # Disallowed by X.690 §8.6.4
-                        raise ValueError('Only last chunk in a bit string may have unused bits')
-                    self._unused_bits = chunk[1]
-                self._bytes = b''.join(chunk[0] for chunk in chunks)
-
-        return self._bytes
-
     def _copy(self, other, copy_func):
         """
         Copies the contents of another OctetBitString object to itself
