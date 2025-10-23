@@ -895,13 +895,6 @@ class Any(Asn1Value):
 
         try:
             if value is not None:
-                if not isinstance(value, Asn1Value):
-                    raise TypeError(unwrap(
-                        '''
-                        value must be an instance of Asn1Value, not %s
-                        ''',
-                        type_name(value)
-                    ))
 
                 self._parsed = (value, value.__class__, None)
                 self.contents = value.dump()
