@@ -2071,21 +2071,6 @@ class _IntegerBitString(object):
 
         return value, total_bits, unused_bits
 
-    def _copy(self, other, copy_func):
-        """
-        Copies the contents of another _IntegerBitString object to itself
-
-        :param object:
-            Another instance of the same class
-
-        :param copy_func:
-            An reference of copy.copy() or copy.deepcopy() to use when copying
-            lists, dicts and objects
-        """
-
-        super(_IntegerBitString, self)._copy(other, copy_func)
-        self._unused_bits = other._unused_bits
-
     @property
     def unused_bits(self):
         """
