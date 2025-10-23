@@ -1886,8 +1886,7 @@ class Boolean(Primitive):
         :return:
             True or False
         """
-        return self.__bool__()
-
+        return self.contents != b'\x00'
     def __bool__(self):
         """
         :return:
