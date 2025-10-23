@@ -1919,6 +1919,13 @@ class Integer(Primitive, ValueMap):
 
     tag = 2
 
+    def __int__(self):
+        """
+        :return:
+            An integer
+        """
+        return int_from_bytes(self.contents, signed=True)
+
     def set(self, value):
         """
         Sets the value of the object
@@ -1966,13 +1973,6 @@ class Integer(Primitive, ValueMap):
         self._header = None
         if self._trailer != b'':
             self._trailer = b''
-
-    def __int__(self):
-        """
-        :return:
-            An integer
-        """
-        return int_from_bytes(self.contents, signed=True)
 
     @property
     def native(self):
