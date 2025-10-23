@@ -2041,6 +2041,10 @@ class _IntegerBitString(object):
         return [(value, bits, unused_bits)]
 
     def _chunks_to_int(self):
+        unused_bits = ()
+        total_bits = 0
+
+        value = 0
         """
         Combines the chunks into a single value.
 
@@ -2053,14 +2057,6 @@ class _IntegerBitString(object):
             is a tuple of 1s and 0s.
         """
 
-        if not self._indefinite:
-            # Fast path
-            return self._as_chunk()[0]
-
-        value = 0
-        total_bits = 0
-        unused_bits = ()
-
         # X.690 §8.6.3 allows empty indefinite encodings
         for chunk, bits, unused_bits in self._merge_chunks():
             if total_bits & 7:
@@ -2070,6 +2066,10 @@ class _IntegerBitString(object):
             value = (value << bits) | chunk
 
         return value, total_bits, unused_bits
+
+        if not self._indefinite:
+            # Fast path
+            return self._as_chunk()[0]
 
     def _copy(self, other, copy_func):
         """
